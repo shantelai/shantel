@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shantel's Rewear Hub</title>
+    <style>
+        /* --- CSS STYLES --- */
+        
+        :root {
+            /* Color Scheme Variables */
+            --color-white: #ffffff;
+            --color-pink: #ffc0cb; /* Soft Pink */
+            --color-pink-dark: #ff69b4; /* Hot Pink for buttons */
+            --color-wine: #722f37; /* Deep Wine */
+            --color-text: #333333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--color-white);
+            color: var(--color-text);
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: var(--color-wine);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            width: 60px; /* Space for your logo */
+            height: 60px;
+            background-color: #722f37; /* Placeholder background */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        /* This is where you will add your image */
+        .logo-container img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        .nav-links button {
+            background: none;
+            border: 2px solid var(--color-pink);
+            color: var(--color-white);
+            padding: 8px 16px;
+            margin-left: 10px;
+            cursor: pointer;
+            border-radius: 20px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-links button:hover {
+            background-color: var(--color-pink);
+            color: var(--color-wine);
+        }
+
+        /* Sections (Pages) */
+        .page-section {
+            display: none; /* Hidden by default */
+            padding: 40px 20px;
+            min-height: 80vh;
+            text-align: center;
+        }
+
+        .active-section {
+            display: block; /* Show this one */
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Homepage Styling */
+        .hero {
+            background-color: var(--color-pink);
+            padding: 60px 20px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            color: var(--color-wine);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .feature-card {
+            border: 2px solid var(--color-wine);
+            padding: 20px;
+            width: 250px;
+            border-radius: 10px;
+        }
+
+        /* Product Grid Styling */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .product-image-placeholder {
+            width: 100%;
+            height: 250px;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        .pic{
+            height: 250px;
+            width: 270px;
+            border-radius: 5px;
+        }
+
+        .btn-buy {
+            background-color: var(--color-wine);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .btn-buy:hover {
+            background-color: #5a232b;
+        }
+
+        /* Checkout Styling */
+        .checkout-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+            background-color: #fff0f5; /* Very light pink */
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid var(--color-pink);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--color-wine);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        footer {
+            background-color: var(--color-wine);
+            color: var(--color-white);
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo-container">
+            <!-- 
+                INSTRUCTION: 
+                1. Place your logo image in the same folder as this file.
+                2. Change src="logo.png" to your actual filename.
+            -->
+            <img src="logo.png" alt="Shantel's Rewear Hub Logo">
+        </div>
+        <div class="nav-links">
+            <button onclick="showPage('home')">Home</button>
+            <button onclick="showPage('shop')">Shop</button>
+            <button onclick="showPage('checkout')">Checkout</button>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <section id="home" class="page-section active-section">
+        <div class="hero">
+            <h1>Welcome to Shantel's Rewear Hub</h1>
+            <p>Your destination to Buy, Rent, and Swap sustainable fashion.</p>
+            <br>
+            <button class="btn-buy" style="width: auto; padding: 15px 30px;" onclick="showPage('shop')">Browse Collection</button>
+        </div>
+
+        <h2>How it Works</h2>
+        <div class="features">
+            <div class="feature-card">
+                <h3>Buy</h3>
+                <p>Own unique pieces forever at affordable prices.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Rent</h3>
+                <p>Need a dress for a night? Rent it for a fraction of the cost.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Swap</h3>
+                <p>Exchange your old clothes for new-to-you treasures.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SHOP PAGE -->
+    <section id="shop" class="page-section">
+        <h2 style="color: var(--color-wine); margin-bottom: 30px;">Latest Arrivals</h2>
+        
+        <div class="product-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="product-image-placeholder">
+                    <img class="pic" src="product one.jpg">
+                </div>
+                <h3>Dress</h3>
+                <p style="color: var(--color-wine); font-weight: bold;">50,000</p>
+                <p style="font-size: 0.9em; color: #666;">Category: Buy / Rent</p>
+                <button class="btn-buy" onclick="addToCart()">Add to Cart</button>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="product-image-placeholder">
+                    <img class="pic" src="product two.png">
+                </div>
+                <h3>Dress</h3>
+                <p style="color: var(--color-wine); font-weight: bold;">60,000</p>
+                <p style="font-size: 0.9em; color: #666;">Category: Swap</p>
+                <button class="btn-buy" onclick="addToCart()">Add to Cart</button>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <div class="product-image-placeholder">
+                    <img class="pic" src="product three.jpg">
+                </div>
+                <h3>Dress</h3>
+                <p style="color: var(--color-wine); font-weight: bold;">70,000</p>
+                <p style="font-size: 0.9em; color: #666;">Category: Buy</p>
+                <button class="btn-buy" onclick="addToCart()">Add to Cart</button>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card">
+                <div class="product-image-placeholder">
+                    <img class="pic" src="product four.jpg">
+                </div>
+                <h3>Dress</h3>
+                <p style="color: var(--color-wine); font-weight: bold;">50,000</p>
+                <p style="font-size: 0.9em; color: #666;">Category: Rent</p>
+                <button class="btn-buy" onclick="addToCart()">Add to Cart</button>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="product-card">
+                <div class="product-image-placeholder">
+                    <img class="pic" src="product five.jpg">
+                </div>
+                <h3>Gown</h3>
+                <p style="color: var(--color-wine); font-weight: bold;">100,000</p>
+                <p style="font-size: 0.9em; color: #666;">Category: Buy</p>
+                <button class="btn-buy" onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHECKOUT PAGE -->
+    <section id="checkout" class="page-section">
+        <h2 style="color: var(--color-wine);">Secure Checkout</h2>
+        <div class="checkout-container">
+            <form onsubmit="processPayment(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Jane Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>Shipping Address</label>
+                    <input type="text" placeholder="123 Fashion Street" required>
+                </div>
+                <div class="form-group">
+                    <label>Card Number</label>
+                    <input type="text" placeholder="0000 0000 0000 0000" required>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <div class="form-group" style="flex: 1;">
+                        <label>Expiry</label>
+                        <input type="text" placeholder="MM/YY" required>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>CVV</label>
+                        <input type="text" placeholder="123" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-buy">Complete Payment</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2023 Shantel's Rewear Hub. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Function to switch between pages (Home, Shop, Checkout)
+        function showPage(pageId) {
+            // 1. Hide all sections
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => {
+                section.classList.remove('active-section');
+            });
+
+            // 2. Show the selected section
+            const activeSection = document.getElementById(pageId);
+            if (activeSection) {
+                activeSection.classList.add('active-section');
+            }
+            
+            // 3. Scroll to top
+            window.scrollTo(0,0);
+        }
+
+        // Simple alert for the "Add to Cart" button
+        function addToCart() {
+            alert("Item added to your cart! (This is a prototype)");
+        }
+
+        // Simple alert for the Checkout form
+        function processPayment(event) {
+            event.preventDefault(); // Prevents the page from reloading
+            alert("Payment Successful! Thank you for shopping at Shantel's Rewear Hub.");
+            // Redirect back to home after success
+            showPage('home');
+        }
+    </script>
+</body>
+</html>
